@@ -32,11 +32,12 @@ mongoose.connect(MONGODB_URI)
 // ─── Express + Socket.IO ──────────────────────────────────────────────────────
 const app    = express();
 const server = http.createServer(app);
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
 const io     = new Server(server, {
-  cors: { origin: "http://localhost:3000", methods: ["GET","POST","PUT","DELETE"] }
+  cors: { origin: FRONTEND_URL, methods: ["GET","POST","PUT","DELETE"] }
 });
 
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({ origin: FRONTEND_URL }));
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
